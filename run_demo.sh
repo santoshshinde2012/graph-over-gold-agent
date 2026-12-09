@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command: venv → install → tests → demo. Same script the article's verify gate runs.
+# One command: venv → install → tests → demo.
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -1,4 +1,4 @@
-"""The three totals the article defends ($405,000 / $0 / $450,000) and the window injection."""
+"""The three totals the demo reports ($405,000 / $0 / $450,000) and the window injection."""
 
 from __future__ import annotations
 
