@@ -1,6 +1,6 @@
 # Architecture
 
-Three diagrams from the article ([A Knowledge Graph Over Gold](https://medium.com/@santosh-shinde/a-knowledge-graph-over-gold-what-multi-hop-questions-need-and-how-to-build-it-inside-databricks-a221bbbfad21) on Medium), rendered beside their Mermaid source.
+Three diagrams, rendered beside their Mermaid source.
 
 ## 1. Gold → graph → agent, all inside Unity Catalog
 
@@ -31,7 +31,7 @@ This repository implements the **model layer** (`graph_model.py`, `repository.py
 route** a traversal would take (`strategies/graph_path.py`, mirrored as a GraphFrames motif in
 `notebooks/`), and the **comparison an agent should run before trusting a number**
 (`comparison_service.py`, `cli.py`). Ontology, live graph engines, search and the gateway are the
-platform's job and are discussed in the article.
+platform's job and are out of scope here.
 
 ## 2. Why the graph: the join-hop cliff
 

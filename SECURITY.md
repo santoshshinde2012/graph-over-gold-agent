@@ -9,5 +9,5 @@ handles file paths), please **do not open a public issue**. Use GitHub's private
 reporting on this repository ("Security" tab → "Report a vulnerability"), or contact the maintainer
 through the GitHub profile. You will get an acknowledgement within a few days.
 
-Dependencies are kept current by Dependabot (`.github/dependabot.yml`); CI pins nothing beyond the
+Dependencies are kept current by Dependabot (`.github/dependabot.yml`, pip only); nothing is pinned beyond the
 lower bounds in `pyproject.toml`, and `requirements.txt` carries a known-good pin for local runs.

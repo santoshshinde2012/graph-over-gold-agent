@@ -1,6 +1,5 @@
 # Graph over Gold — governed multi-hop routes vs naive text-to-SQL
 
-[![CI](https://github.com/santoshshinde2012/graph-over-gold-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshshinde2012/graph-over-gold-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Ruff](https://img.shields.io/badge/lint-ruff-261230) ![mypy](https://img.shields.io/badge/types-mypy%20--strict-blue)
@@ -16,9 +15,7 @@ designed to. Ask it a question shaped like a **route** and something quieter hap
 
 A text-to-SQL model picks a join path, returns a number with a currency sign, and whether it is
 right depends on a choice nobody made out loud: which of several paths, through which bridge
-table, valid for which dates. This repository is the runnable companion to the article
-[*A Knowledge Graph Over Gold: What Multi-Hop Questions Need, and How to Build It Inside Databricks*](https://medium.com/@santosh-shinde/a-knowledge-graph-over-gold-what-multi-hop-questions-need-and-how-to-build-it-inside-databricks-a221bbbfad21) (Medium).
-It answers that one question **three ways over the same synthetic Gold layer** and shows why only
+table, valid for which dates. This repository answers that one question **three ways over the same synthetic Gold layer** and shows why only
 one of them is safe to hand to an agent:
 
 | Path | What it does | ARR at risk |
@@ -104,15 +101,15 @@ Naive path 2 — all assignment history, no time scoping:
 
 ## How it works
 
-The five layers the article describes, mapped to code (full diagram in [`docs/architecture.md`](docs/architecture.md)):
+The five layers, mapped to code (full diagram in [`docs/architecture.md`](docs/architecture.md)):
 
-| Layer | In the article | In this repo |
+| Layer | Design | In this repo |
 |---|---|---|
 | 1. Model | vertices + edges as Delta tables; the ownership **time window lives on the edge** | [`graph_model.py`](src/graph_over_gold/graph_model.py) derives `graph_vertices (id, label, attrs)` / `graph_edges (src, dst, relationship, effective_from, effective_to)` from the Gold tables; [`repository.py`](src/graph_over_gold/repository.py) persists them (SQLite stands in for Delta) |
 | 2. Meaning | ontology: "churned", "owner at time T", "ARR at risk" defined once | the filters in [`strategies/graph_path.py`](src/graph_over_gold/strategies/graph_path.py) — the agent cannot forget the as-of window because it is part of the walk |
 | 3. Serving | precompute → GraphFrames motifs → live traversal | [`notebooks/graph_over_gold_graphframes.py`](notebooks/graph_over_gold_graphframes.py) runs the same motif `(c)-[e1]->(k); (k)-[e2]->(r)` with identical filters |
 | 4. Agent | picks among declared routes instead of inventing joins | [`comparison_service.py`](src/graph_over_gold/comparison_service.py) runs a governed route beside N naive paths; [`cli.py`](src/graph_over_gold/cli.py) is the composition root |
-| 5. Governance | Unity Catalog grants, lineage, Unity AI Gateway | out of scope for a local demo — see the article |
+| 5. Governance | Unity Catalog grants, lineage, Unity AI Gateway | out of scope for a local demo |
 
 ### Design (SOLID on purpose)
 
@@ -122,7 +119,7 @@ The five layers the article describes, mapped to code (full diagram in [`docs/ar
 - **I** three small protocols in [`protocols.py`](src/graph_over_gold/protocols.py) — `ArrAtRiskStrategy`, `GoldRepository`, `ArrAtRiskService`.
 - **D** the service and the CLI depend on the protocols only; SQLite/pandas live behind the repository; concretes are wired in `cli.build_service()`.
 
-Value objects are frozen dataclasses; the package ships `py.typed` and passes `mypy --strict`; `ruff` lints and formats; tests lock the article's numbers, not implementation details.
+Value objects are frozen dataclasses; the package ships `py.typed` and passes `mypy --strict`; `ruff` lints and formats; tests lock the scenario's numbers, not implementation details.
 
 ## Project layout
 
@@ -160,14 +157,13 @@ docs/                                      # architecture (Mermaid + PNG), sampl
 ```bash
 make help       # list targets
 make setup      # venv + editable install with dev extras
-make check      # ruff + mypy --strict + pytest --cov   (what CI runs on 3.11–3.14)
-make build      # sdist + wheel, twine-checked (CI also installs the wheel in a clean venv)
+make check      # ruff + mypy --strict + pytest --cov
+make build      # sdist + wheel, twine-checked
 make demo       # graph-over-gold
 pre-commit install   # optional: ruff + hygiene hooks on commit
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint → type-check → tests → demo on four Python versions, then
-builds the package and installs the wheel in a clean virtualenv. Dependabot keeps pip and Actions
+There is no hosted CI: run `make check` and `make build` locally before you push. Dependabot keeps pip
 versions current; see [`SECURITY.md`](SECURITY.md) for reporting issues.
 
 ## Troubleshooting
@@ -190,10 +186,9 @@ versions current; see [`SECURITY.md`](SECURITY.md) for reporting issues.
 - **Agent wiring**: expose `build_service()` behind an MCP tool when your agent platform is ready;
   the protocol seam (`ArrAtRiskService`) is already the boundary.
 
-## Article & context
+## Context
 
-- **Article (Medium):** [A Knowledge Graph Over Gold: What Multi-Hop Questions Need, and How to Build It Inside Databricks](https://medium.com/@santosh-shinde/a-knowledge-graph-over-gold-what-multi-hop-questions-need-and-how-to-build-it-inside-databricks-a221bbbfad21) — part of the *Databricks × Architecture × Data Science* series (research notes, sources and drafts: [series repo](https://github.com/santoshshinde2012/blogs/tree/main/articles/016-graph-over-gold-agent)).
-- Why the problem is real: SchemaScope's join-hop benchmark (accuracy above 80% at one hop, below 40% at four), FalkorDB's "missing link" bridge tables, and the "executable SQL with plausible numbers" failure described in the bounded-semantic-planning paper — all cited in the article.
+- Why the problem is real: SchemaScope's join-hop benchmark (accuracy above 80% at one hop, below 40% at four), FalkorDB's "missing link" bridge tables, and the "executable SQL with plausible numbers" failure described in the bounded-semantic-planning paper.
 
 ## License
 

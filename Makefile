@@ -26,7 +26,7 @@ format: ## Auto-format with ruff
 typecheck: ## mypy --strict on the package
 	$(BIN)/mypy
 
-check: lint typecheck test ## Everything CI runs
+check: lint typecheck test ## Lint, types and tests
 
 demo: ## Print the three-path comparison
 	$(BIN)/graph-over-gold

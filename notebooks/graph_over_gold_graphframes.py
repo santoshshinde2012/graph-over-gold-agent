@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Graph over Gold — GraphFrames motif (article 016)
+# MAGIC # Graph over Gold — GraphFrames motif
 # MAGIC
 # MAGIC Reference notebook for the VP question in *A Knowledge Graph Over Gold*:
 # MAGIC enterprise + churned customers → contracts → reps who left last quarter → ARR at risk.
