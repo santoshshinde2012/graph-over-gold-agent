@@ -14,7 +14,7 @@ source` / `# COMMAND ----------` cells). It computes the same three totals as th
    - create the four Gold tables yourself (dates as `DATE`, `arr_usd` as `INT`, `is_current` as `BOOLEAN`), or
    - set `SEED_FROM_CSV = True` and `VOLUME_PATH` in cell 0 — the notebook creates them with that schema.
 3. **Import.** Workspace → Import → File → pick `graph_over_gold_graphframes.py` (source format is
-   recognised automatically). Set `catalog` / `schema` at the top.
+   recognized automatically). Set `catalog` / `schema` at the top.
 4. **Run all.** Expected:
    - cell 2 (governed motif): rows K1001, K1002, K1004 → `sum(arr_usd) = 405000`
    - cell 3 (naive paths): `current owner only = 0`, `all history, no dates = 450000`

@@ -28,7 +28,7 @@ one of them is safe to hand to an agent:
 
 ## Requirements
 
-- **Python 3.11 or newer** (CI runs 3.11, 3.12, 3.13 and 3.14). Check with `python3 --version`.
+- **Python 3.11 or newer** (the package supports 3.11 through 3.14). Check with `python3 --version`.
 - macOS or Linux for `run_demo.sh` / `Makefile` (on Windows use WSL, or the manual install below).
 - Nothing else: no Databricks account, no API keys, no network calls — the demo runs against an
   in-memory SQLite database seeded from the packaged CSVs. The Databricks notebook is optional.
@@ -69,7 +69,7 @@ python -m graph_over_gold --help                      # same entry point, module
 ### Verify your setup
 
 ```bash
-make check     # ruff + mypy --strict + pytest (coverage gate 90%) — identical to CI
+make check     # ruff + mypy --strict + pytest (coverage gate 90%)
 make demo      # should end with "Graph tables written: graph_vertices, graph_edges" and exit 0
 ```
 
