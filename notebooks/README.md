@@ -1,18 +1,18 @@
-# Databricks notebook — the same walk as a GraphFrames motif
+# Databricks notebook: the same walk as a GraphFrames motif
 
 `graph_over_gold_graphframes.py` is a Databricks notebook in source format (`# Databricks notebook
-source` / `# COMMAND ----------` cells). It computes the same three totals as the Python package —
-**405000 / 0 / 450000** — with the same filters, on Unity Catalog tables.
+source` / `# COMMAND ----------` cells). It computes the same three totals as the Python package,
+**405000 / 0 / 450000**, with the same filters, on Unity Catalog tables.
 
 ## Steps
 
 1. **Cluster.** Use Databricks Runtime for Machine Learning (GraphFrames is pre-installed and
    optimized). On another runtime, install the `io.graphframes:graphframes-spark3` JAR as a cluster
-   library — a `pip install graphframes` alone does not put the Spark JAR on the classpath.
+   library: a `pip install graphframes` alone does not put the Spark JAR on the classpath.
 2. **Data.** Upload the four CSVs from `src/graph_over_gold/data/` to a Unity Catalog volume, e.g.
    `/Volumes/main/northwind_gold/seed/`. Then either
    - create the four Gold tables yourself (dates as `DATE`, `arr_usd` as `INT`, `is_current` as `BOOLEAN`), or
-   - set `SEED_FROM_CSV = True` and `VOLUME_PATH` in cell 0 — the notebook creates them with that schema.
+   - set `SEED_FROM_CSV = True` and `VOLUME_PATH` in cell 0: the notebook creates them with that schema.
 3. **Import.** Workspace → Import → File → pick `graph_over_gold_graphframes.py` (source format is
    recognized automatically). Set `catalog` / `schema` at the top.
 4. **Run all.** Expected:

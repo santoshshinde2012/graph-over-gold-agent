@@ -1,4 +1,4 @@
-"""CLI — the composition root: wire concretes here and nowhere else.
+"""CLI: the composition root: wire concretes here and nowhere else.
 
 ``graph-over-gold`` prints the question three ways: governed route ($405,000) vs two naive
 text-to-SQL paths ($0 and $450,000). Exit code 0 only when the governed route is non-zero and
@@ -26,7 +26,7 @@ from .strategies.naive_current_owner import NaiveCurrentOwnerStrategy
 
 
 def build_service(db_path: Path | None = None, window: QuarterWindow = LAST_QUARTER) -> ArrAtRiskService:
-    """Wire the concrete repository and strategies — the only place that knows them."""
+    """Wire the concrete repository and strategies: the only place that knows them."""
     return ArrAtRiskComparisonService(
         repository=SqliteGoldRepository(db_path),
         governed=GraphPathStrategy(window),

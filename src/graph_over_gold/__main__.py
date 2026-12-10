@@ -1,4 +1,4 @@
-"""``python -m graph_over_gold`` — same as the ``graph-over-gold`` console script."""
+"""``python -m graph_over_gold``: same as the ``graph-over-gold`` console script."""
 
 from __future__ import annotations
 

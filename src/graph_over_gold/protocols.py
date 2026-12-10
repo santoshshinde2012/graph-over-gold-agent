@@ -1,4 +1,4 @@
-"""Interfaces — the only types the comparison service and the CLI depend on (dependency inversion)."""
+"""Interfaces: the only types the comparison service and the CLI depend on (dependency inversion)."""
 
 from __future__ import annotations
 

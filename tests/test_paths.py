@@ -28,7 +28,7 @@ def test_naive_current_owner_returns_zero(gold: sqlite3.Connection) -> None:
 
 def test_naive_all_history_over_counts_plausibly(gold: sqlite3.Connection) -> None:
     rows = NaiveAllHistoryStrategy().fetch(gold)
-    # Adds K1003 ($45k) — Taylor Brooks left on 2025-11-30, outside "last quarter".
+    # Adds K1003 ($45k): Taylor Brooks left on 2025-11-30, outside "last quarter".
     assert sum(r.arr_usd for r in rows) == 450_000
     assert {r.contract_id for r in rows} == {"K1001", "K1002", "K1003", "K1004"}
 

@@ -12,7 +12,7 @@ from graph_over_gold.models import ArrAtRiskSummary, ContractRiskRow, PathResult
 
 
 class _FakeService:
-    """Any object with compare_paths() satisfies ArrAtRiskService — the CLI never sees SQLite."""
+    """Any object with compare_paths() satisfies ArrAtRiskService: the CLI never sees SQLite."""
 
     def compare_paths(self) -> ArrAtRiskSummary:
         row = ContractRiskRow("C001", "Acme Corp", "K1001", 120_000, "R102", "Sam Rivera", "2026-04-15")

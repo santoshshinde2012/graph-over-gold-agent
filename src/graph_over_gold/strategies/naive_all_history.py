@@ -1,4 +1,4 @@
-"""Naive text-to-SQL path 2 — all assignment history, no time scoping (the quiet wrong path)."""
+"""Naive text-to-SQL path 2: all assignment history, no time scoping (the quiet wrong path)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ class NaiveAllHistoryStrategy:
     left long before "last quarter" still matches, so ARR is over-counted.
     """
 
-    label = "Naive path 2 — all assignment history, no time scoping"
+    label = "Naive path 2: all assignment history, no time scoping"
 
     _SQL = """
     SELECT

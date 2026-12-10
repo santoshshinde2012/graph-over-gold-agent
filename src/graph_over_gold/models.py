@@ -1,4 +1,4 @@
-"""Value objects — frozen dataclasses the three totals are reported through."""
+"""Value objects: frozen dataclasses the three totals are reported through."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class ContractRiskRow:
 
 @dataclass(frozen=True)
 class PathResult:
-    """One join path's answer to the question — label, rows, total."""
+    """One join path's answer to the question: label, rows, total."""
 
     label: str
     rows: tuple[ContractRiskRow, ...]

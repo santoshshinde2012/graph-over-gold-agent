@@ -12,7 +12,7 @@ flowchart TD
         B[Bronze] --> S[Silver] --> G[Gold<br/>star schema:<br/>dims + facts + bridges]
         G --> GM[Graph model layer<br/>vertices + edges as Delta tables<br/>id · src/dst · relationship · effective_from/to]
         G -. metrics · terms · relationships .-> ONT[Genie Ontology + Pages<br/>meaning + authority + grain<br/>PageRank-style ranking of definitions]
-        GM --> SERVE{Traversal / serving<br/>— choose by latency}
+        GM --> SERVE{Traversal / serving<br/>(choose by latency)}
         SERVE -- batch signals --> GF[GraphFrames on Spark<br/>PageRank · community · motifs]
         SERVE -- precompute+flatten --> COL[Graph signals as Gold Delta cols<br/>Genie/BI/ML read, no graph knowledge]
         SERVE -- live traversal --> GE[Graph engine<br/>zero-ETL / Neo4j · openCypher]
@@ -55,8 +55,8 @@ flowchart LR
     Q["VP question<br/>enterprise + churned → contracts → reps who left last quarter → ARR"] --> P1
     Q --> P2
     Q --> P3
-    P1["Path 1 — current owner only<br/>(is_current = 1)"] --> A1["$0<br/>new owner is active → nothing matches<br/>❌ fails loudly"]
-    P2["Path 2 — all assignment history,<br/>no time scoping"] --> A2["$450,000<br/>adds K1003, owner left Nov 2025<br/>❌ fails quietly (+11%)"]
+    P1["Path 1: current owner only<br/>(is_current = 1)"] --> A1["$0<br/>new owner is active → nothing matches<br/>❌ fails loudly"]
+    P2["Path 2: all assignment history,<br/>no time scoping"] --> A2["$450,000<br/>adds K1003, owner left Nov 2025<br/>❌ fails quietly (+11%)"]
     P3["Governed route<br/>OWNED_BY edge active in Q2 ∧ rep left in Q2"] --> A3["$405,000<br/>K1001 · K1002 · K1004<br/>✅"]
 ```
 

@@ -1,4 +1,4 @@
-"""Shared row mapping — the one place that knows the result columns every strategy selects."""
+"""Shared row mapping: the one place that knows the result columns every strategy selects."""
 
 from __future__ import annotations
 

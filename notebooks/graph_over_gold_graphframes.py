@@ -1,16 +1,16 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Graph over Gold — GraphFrames motif
+# MAGIC # Graph over Gold: GraphFrames motif
 # MAGIC
 # MAGIC Reference notebook for the VP question in *A Knowledge Graph Over Gold*:
 # MAGIC enterprise + churned customers → contracts → reps who left last quarter → ARR at risk.
 # MAGIC
-# MAGIC **Runtime:** use Databricks Runtime for Machine Learning — Databricks recommends it because it
+# MAGIC **Runtime:** use Databricks Runtime for Machine Learning; Databricks recommends it because it
 # MAGIC includes an optimized GraphFrames install (GraphFrames user guide, S77). On a non-ML runtime,
 # MAGIC install the `io.graphframes:graphframes-spark3` JAR on the cluster; a pip install of the
 # MAGIC Python wrapper alone does not put the Spark JAR on the classpath.
 # MAGIC
-# MAGIC Local runnable version: `code/run_demo.sh` (SQLite + pandas) — same tables, same filters,
+# MAGIC Local runnable version: `code/run_demo.sh` (SQLite + pandas): same tables, same filters,
 # MAGIC same three totals ($405,000 / $0 / $450,000). Sources: S76 (graph tables in Gold), S77 (motifs).
 
 # COMMAND ----------
@@ -19,7 +19,7 @@ catalog = "main"
 schema = "northwind_gold"
 spark.sql(f"USE {catalog}.{schema}")
 
-# "Last quarter" for the question — Q2 2026 (same window as src/schema.py: LAST_QUARTER)
+# "Last quarter" for the question: Q2 2026 (same window as src/schema.py: LAST_QUARTER)
 Q_START, Q_END = "2026-04-01", "2026-06-30"
 
 # COMMAND ----------
@@ -58,10 +58,10 @@ if SEED_FROM_CSV:
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 1. Model layer — vertices and edges derived from Gold
+# MAGIC ## 1. Model layer: vertices and edges derived from Gold
 # MAGIC Same shape as `src/graph_model.py`: vertices `(id, label, attrs)`, edges
 # MAGIC `(src, dst, relationship, effective_from, effective_to)`. The ownership time window stays
-# MAGIC **on the edge** — that is where most multi-hop mistakes hide.
+# MAGIC **on the edge**: that is where most multi-hop mistakes hide.
 
 # COMMAND ----------
 
@@ -97,7 +97,7 @@ g = GraphFrame(vertices, edges)
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 2. Governed route — a two-edge motif, filtered on labels, relationship types and dates
+# MAGIC ## 2. Governed route: a two-edge motif, filtered on labels, relationship types and dates
 # MAGIC Identical filters to `src/strategies/graph_path.py`: rep `left_date` inside the window, and the
 # MAGIC `OWNED_BY` edge active during it (`effective_from <= Q_END` and `effective_to` null or `>= Q_START`).
 
@@ -131,8 +131,8 @@ display(arr_at_risk.groupBy().sum("arr_usd"))  # expected: 405000
 # MAGIC %md
 # MAGIC ## 3. The two naive paths a text-to-SQL model tends to pick (for comparison)
 # MAGIC Same SQL as `src/strategies/naive_sql_path.py` and `naive_all_history_path.py`:
-# MAGIC - **current owner only** (`is_current`) → `0` — the new owner is active, nothing matches (fails loudly)
-# MAGIC - **all history, no time scoping** → `450000` — adds K1003, whose owner left in Nov 2025 (fails quietly)
+# MAGIC - **current owner only** (`is_current`) → `0`: the new owner is active, nothing matches (fails loudly)
+# MAGIC - **all history, no time scoping** → `450000`: adds K1003, whose owner left in Nov 2025 (fails quietly)
 
 # COMMAND ----------
 

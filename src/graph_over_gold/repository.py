@@ -1,4 +1,4 @@
-"""SQLite Gold repository — the one persistence path: seed the CSVs, persist the graph projection."""
+"""SQLite Gold repository: the one persistence path: seed the CSVs, persist the graph projection."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ IN_MEMORY = ":memory:"
 
 
 class SqliteGoldRepository:
-    """Local stand-in for Delta tables in Unity Catalog — same table and column names as the notebook.
+    """Local stand-in for Delta tables in Unity Catalog: same table and column names as the notebook.
 
     Defaults to an in-memory database so the demo leaves nothing behind; pass ``db_path`` to keep
     the seeded Gold tables and the graph projection on disk for inspection.

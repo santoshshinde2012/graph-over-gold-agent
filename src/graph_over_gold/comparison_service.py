@@ -1,4 +1,4 @@
-"""Compare the governed route vs naive SQL paths — orchestration only (dependency inversion)."""
+"""Compare the governed route vs naive SQL paths: orchestration only (dependency inversion)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .protocols import ArrAtRiskStrategy, GoldRepository
 class ArrAtRiskComparisonService:
     """Runs one governed route and any number of naive paths over the same Gold tables.
 
-    Adding another wrong path is a new strategy wired in the composition root — this class
+    Adding another wrong path is a new strategy wired in the composition root: this class
     does not change (open/closed). It knows the protocols only, never SQLite or pandas.
     """
 
