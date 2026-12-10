@@ -1,4 +1,4 @@
-"""Rendering — plain-text report and JSON summary, kept apart from the CLI wiring."""
+"""Rendering: plain-text report and JSON summary, kept apart from the CLI wiring."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Any
 
 from .models import ArrAtRiskSummary, PathResult
 
-HEADER = "=== Northwind SaaS — ARR at risk (enterprise + churned + rep left last quarter) ==="
+HEADER = "=== Northwind SaaS: ARR at risk (enterprise + churned + rep left last quarter) ==="
 
 
 def to_dict(summary: ArrAtRiskSummary) -> dict[str, Any]:
@@ -42,11 +42,11 @@ def render_text(summary: ArrAtRiskSummary) -> str:
         delta = path.total_arr - summary.governed.total_arr
         if delta < 0:
             lines.append(
-                f"  ⚠ Under-counts by ${-delta:,} vs governed route — fails loudly; "
+                f"  ⚠ Under-counts by ${-delta:,} vs governed route; fails loudly; "
                 "the path never sees the departed owners."
             )
         elif delta > 0:
-            lines.append(f"  ⚠ Over-counts by ${delta:,} vs governed route — plausible number, wrong path.")
+            lines.append(f"  ⚠ Over-counts by ${delta:,} vs governed route, plausible number, wrong path.")
     lines.append("")
     lines.append("Graph tables written: graph_vertices, graph_edges")
     lines.append("")

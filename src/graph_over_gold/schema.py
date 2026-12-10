@@ -17,5 +17,5 @@ TABLES: dict[str, Path] = {
     "bridge_account_assignment": DATA_DIR / "bridge_account_assignment.csv",
 }
 
-#: "Last quarter" for the question — Q2 2026 (Apr–Jun). Override with ``--start/--end`` on the CLI.
+#: "Last quarter" for the question; Q2 2026 (Apr–Jun). Override with ``--start/--end`` on the CLI.
 LAST_QUARTER = QuarterWindow(start="2026-04-01", end="2026-06-30")

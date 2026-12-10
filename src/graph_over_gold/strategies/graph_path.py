@@ -1,4 +1,4 @@
-"""Governed route — walk the graph projection: ``HAS_CONTRACT``, then ``OWNED_BY`` active in the window."""
+"""Governed route: walk the graph projection: ``HAS_CONTRACT``, then ``OWNED_BY`` active in the window."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .rows import row_from_sqlite
 class GraphPathStrategy:
     """Enterprise churned customers → contracts → reps who left last quarter, read off ``graph_edges``.
 
-    The same two-edge motif the notebook runs in GraphFrames — ``(c)-[e1]->(k); (k)-[e2]->(r)`` —
+    The same two-edge motif the notebook runs in GraphFrames: ``(c)-[e1]->(k); (k)-[e2]->(r)``,
     with the as-of window and the rep's ``left_date`` both filtered inside the walk, so the
     agent cannot forget either of them.
     """

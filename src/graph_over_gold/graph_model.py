@@ -1,4 +1,4 @@
-"""Graph projection — derive ``graph_vertices`` / ``graph_edges`` from Gold (pure builders, no persistence).
+"""Graph projection: derive ``graph_vertices`` / ``graph_edges`` from Gold (pure builders, no persistence).
 
 Same shape as the Databricks notebook: vertices carry ``id``, ``label``, ``attrs`` (JSON text);
 edges carry ``src``, ``dst``, ``relationship`` and the ownership window ``effective_from`` /
@@ -19,7 +19,7 @@ EDGE_COLUMNS: tuple[str, ...] = ("src", "dst", "relationship", "effective_from",
 
 
 def build_vertices(conn: sqlite3.Connection) -> pd.DataFrame:
-    """One vertex per Gold entity row — customers, contracts, reps — with the same columns for all."""
+    """One vertex per Gold entity row, customers, contracts, reps, with the same columns for all."""
     frames = [
         _vertex_frame(
             conn, "customer", "customer_id", "SELECT customer_id, segment, status, name FROM dim_customer"

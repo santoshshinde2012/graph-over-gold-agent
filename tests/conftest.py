@@ -1,4 +1,4 @@
-"""Shared fixtures — a seeded Gold database on disk (tmp_path) with the graph projection persisted."""
+"""Shared fixtures: a seeded Gold database on disk (tmp_path) with the graph projection persisted."""
 
 from __future__ import annotations
 

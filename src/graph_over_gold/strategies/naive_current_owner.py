@@ -1,4 +1,4 @@
-"""Naive text-to-SQL path 1 — current owner only (a plausible join a model picks; wrong path)."""
+"""Naive text-to-SQL path 1: current owner only (a plausible join a model picks; wrong path)."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from .rows import row_from_sqlite
 
 
 class NaiveCurrentOwnerStrategy:
-    """Joins ``is_current = 1`` only — the departed reps live in assignment history, so nothing matches."""
+    """Joins ``is_current = 1`` only: the departed reps live in assignment history, so nothing matches."""
 
-    label = "Naive path 1 — current owner only (is_current = 1)"
+    label = "Naive path 1: current owner only (is_current = 1)"
 
     _SQL = """
     SELECT
